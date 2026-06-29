@@ -1,0 +1,20 @@
+{
+  "name": "reliant-public-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Public marketing website for Reliant Operations Group (reliantoperationsgroup.com). Separate from the private Command Center app.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
