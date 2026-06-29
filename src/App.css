@@ -153,6 +153,29 @@
   border: 1px solid rgba(201, 162, 77, 0.25);
 }
 
+/* real emblem image (when provided in src/assets) */
+.brand-mark.has-emblem {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.brand-mark.has-emblem::after {
+  display: none;
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.brand-wordmark img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
 .brand-mark-letter {
   font-family: var(--font-display);
   font-weight: 800;
@@ -393,9 +416,23 @@
   inset: 0;
   background:
     linear-gradient(180deg, rgba(7, 10, 16, 0.2) 0%, rgba(7, 10, 16, 0.55) 100%),
-    linear-gradient(105deg, rgba(7, 10, 16, 0.6) 0%, rgba(7, 10, 16, 0) 55%);
+    linear-gradient(105deg, rgba(7, 10, 16, 0.6) 0%, rgba(7, 10, 16, 0) 55%),
+    radial-gradient(420px 200px at 78% 8%, rgba(201, 162, 77, 0.18), transparent 70%);
   box-shadow: inset 0 0 0 1px rgba(201, 162, 77, 0.12),
     inset 0 -60px 90px rgba(7, 10, 16, 0.6);
+}
+
+/* gold grid accent over the hero image */
+.hero-figure-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201, 162, 77, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 77, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(135deg, #000 0%, transparent 60%);
+  -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 60%);
+  pointer-events: none;
 }
 
 .hero-panel {
@@ -883,25 +920,7 @@
   max-width: 640px;
 }
 
-/* ===== Contact (light contrast break) ===== */
-.section-light {
-  --text: #141b26;
-  --muted: #545f70;
-  --muted-2: #7b8696;
-  --border: rgba(20, 27, 38, 0.12);
-  --border-strong: rgba(20, 27, 38, 0.18);
-  background: linear-gradient(180deg, #eef2f7, #e6ebf2);
-  color: var(--text);
-}
-
-.section-light .eyebrow {
-  color: #8a6e2a;
-}
-
-.section-light .eyebrow-line {
-  background: #8a6e2a;
-}
-
+/* ===== Contact (dark premium) ===== */
 .contact-actions {
   display: flex;
   justify-content: center;
@@ -911,18 +930,20 @@
 }
 
 .contact-card {
-  max-width: 840px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 36px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: 0 18px 50px rgba(16, 24, 40, 0.12);
+  padding: 40px;
+  background:
+    radial-gradient(600px 200px at 50% -20%, rgba(201, 162, 77, 0.1), transparent 70%),
+    linear-gradient(180deg, #141d2b, #0c121d);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
 }
 
 .contact-card:hover {
   transform: none;
-  border-color: var(--border);
-  box-shadow: 0 18px 50px rgba(16, 24, 40, 0.12);
+  border-color: var(--border-strong);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
 }
 
 .form-grid {
@@ -935,10 +956,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .form-grid label.full {
@@ -950,11 +972,11 @@
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--text);
-  background: #fbfcfe;
-  border: 1px solid rgba(20, 27, 38, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 13px 14px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   resize: vertical;
 }
 
@@ -966,7 +988,8 @@
 .form-grid input:focus,
 .form-grid textarea:focus {
   outline: none;
-  border-color: var(--gold-deep);
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.18);
 }
 
@@ -974,17 +997,15 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 24px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
   flex-wrap: wrap;
 }
 
 .form-note {
   font-size: 0.9rem;
   color: var(--muted);
-}
-
-.section-light .gold {
-  color: #9a7a2c;
 }
 
 /* ===== Footer ===== */

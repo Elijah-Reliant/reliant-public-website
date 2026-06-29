@@ -52,12 +52,23 @@ Header · Hero · Value bar · Services (five core lanes) · Who We Serve ·
 Ideal Client Profile · How It Works · Why Reliant · Service Partner Network CTA ·
 Contact form · Footer.
 
-## Hero image
+## Brand assets & hero image (drop-in)
 
-The hero uses a built-in, license-free **photo-style SVG** of a daytime
-commercial office building under a dark premium overlay. To swap in a real
-photo, drop a license-safe image in `public/` and set `HERO_PHOTO_SRC` in
-`src/App.jsx` — see [`public/README-HERO-IMAGE.md`](public/README-HERO-IMAGE.md).
+Real brand/photo assets go in [`src/assets/`](src/assets/README-ASSETS.md) and
+are detected automatically at build time (via `import.meta.glob`); polished
+fallbacks render when they are missing. Nothing is imported from the Command
+Center — assets must be placed directly in this project.
+
+| File | Used for | Fallback |
+| --- | --- | --- |
+| `src/assets/reliant-emblem.png` | Header + footer logo mark | CSS gold "R" monogram |
+| `src/assets/reliant-wordmark.png` | Footer wordmark | Text wordmark |
+| `src/assets/reliant-logo.png` | Optional header logo | Emblem + text |
+| `src/assets/hero-commercial-building.jpg` | Hero background image | Built-in photo-style SVG building |
+
+The hero building in the design mockup is AI-generated — not a real building or
+current client. Place a license-safe daytime commercial office building photo at
+**`src/assets/hero-commercial-building.jpg`** to use a real image.
 
 ## Design notes
 

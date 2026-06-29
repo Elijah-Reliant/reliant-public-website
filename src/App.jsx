@@ -3,10 +3,23 @@ import PropertyScene, { HeroBuilding } from './PropertyScene.jsx'
 import { Icon } from './Icons.jsx'
 import './App.css'
 
-/* To use a real hero photo, drop it in /public and set this to e.g.
-   '/hero-building.jpg'. See public/README-HERO-IMAGE.md. Empty string keeps
-   the built-in, license-free photo-style SVG. */
-const HERO_PHOTO_SRC = ''
+/* Optional brand/photo assets. Drop real files into src/assets/ (see
+   src/assets/README-ASSETS.md) and they are used automatically; otherwise the
+   built-in fallbacks render. Nothing is imported from the Command Center repo. */
+const ASSET_URLS = import.meta.glob('./assets/*.{png,jpg,jpeg,svg,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+function asset(filename) {
+  const match = Object.keys(ASSET_URLS).find((k) => k.endsWith(`/${filename}`))
+  return match ? ASSET_URLS[match] : null
+}
+
+const EMBLEM_SRC = asset('reliant-emblem.png') || asset('reliant-logo.png')
+const WORDMARK_SRC = asset('reliant-wordmark.png')
+const HERO_IMAGE_SRC = asset('hero-commercial-building.jpg')
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
@@ -18,7 +31,7 @@ const NAV_LINKS = [
 
 const TRUST_CARDS = [
   { icon: 'vetted', title: 'Vetted Service Partners', body: 'Reviewed for commercial capability, insurance documentation, and operational fit.' },
-  { icon: 'coordination', title: 'Centralized Coordination', body: 'One point of contact for scheduling, communication, and vendor management.' },
+  { icon: 'coordination', title: 'Centralized Coordination', body: 'One point of contact for scheduling, communication, and service partner coordination.' },
   { icon: 'proof', title: 'Proof of Work', body: 'Photo documentation and closeout details for completed services.' },
   { icon: 'commercial', title: 'Commercial Focus', body: 'Built for property managers, facility teams, and commercial operators.' },
 ]
@@ -78,7 +91,8 @@ const SERVE_ROLES = [
 
 const PROPERTY_TYPES = [
   { icon: 'commercial', label: 'Office Parks' },
-  { icon: 'commercial', label: 'Professional / Medical Offices' },
+  { icon: 'commercial', label: 'Professional Office Buildings' },
+  { icon: 'commercial', label: 'Medical Office Buildings' },
   { icon: 'store', label: 'Retail Centers' },
   { icon: 'store', label: 'Strip Malls / Neighborhood Retail' },
   { icon: 'store', label: 'Shopping Centers' },
@@ -88,8 +102,8 @@ const PROPERTY_TYPES = [
   { icon: 'home', label: 'Apartment Communities' },
   { icon: 'home', label: 'Condo / HOA Communities' },
   { icon: 'landmark', label: 'Municipal / Public Facilities' },
-  { icon: 'landmark', label: 'Schools / Churches / Institutional' },
-  { icon: 'store', label: 'Restaurants / Multi-Tenant Sites' },
+  { icon: 'landmark', label: 'Schools / Churches / Institutional Properties' },
+  { icon: 'store', label: 'Restaurants / Multi-Tenant Commercial Sites' },
   { icon: 'wrench', label: 'Automotive / Service Businesses' },
   { icon: 'landmark', label: 'Banks / Credit Unions' },
 ]
@@ -99,7 +113,7 @@ const IDEAL_CLIENTS = [
   'Retail centers needing recurring exterior service',
   'Office parks needing grounds, snow, and seasonal support',
   'Industrial properties needing lot, exterior, and facility coordination',
-  'Apartment communities needing vendor-managed maintenance support',
+  'Apartment communities needing partner-supported maintenance coordination',
   'Local operators who need one accountable point of contact',
 ]
 
@@ -124,15 +138,28 @@ const HERO_PANEL = [
   { label: 'Partner Review', status: 'In Review' },
   { label: 'Proof of Work', status: 'Documented' },
   { label: 'Closeout Tracking', status: 'On Track' },
-  { label: 'Vendor Status', status: 'Confirmed' },
+  { label: 'Partner Status', status: 'Confirmed' },
   { label: 'Property Request', status: 'Received' },
 ]
 
-function Logo() {
+function Logo({ variant }) {
+  // Footer can use a full wordmark image if provided
+  if (variant === 'footer' && WORDMARK_SRC) {
+    return (
+      <a href="#top" className="brand brand-wordmark" aria-label="Reliant Operations Group home">
+        <img src={WORDMARK_SRC} alt="Reliant Operations Group" />
+      </a>
+    )
+  }
+
   return (
     <a href="#top" className="brand" aria-label="Reliant Operations Group home">
-      <span className="brand-mark" aria-hidden="true">
-        <span className="brand-mark-letter">R</span>
+      <span className={`brand-mark ${EMBLEM_SRC ? 'has-emblem' : ''}`} aria-hidden="true">
+        {EMBLEM_SRC ? (
+          <img className="brand-emblem" src={EMBLEM_SRC} alt="" />
+        ) : (
+          <span className="brand-mark-letter">R</span>
+        )}
       </span>
       <span className="brand-text">
         <strong>RELIANT</strong>
@@ -213,7 +240,7 @@ function Hero() {
             <span className="gold">Start to Finish.</span>
           </h1>
           <p className="lede">
-            Reliant coordinates vetted service partners for commercial properties across
+            Reliant coordinates qualified service partners for commercial properties across
             West Michigan. One accountable partner. Consistent results. Clear documentation.
           </p>
           <div className="hero-actions">
@@ -235,16 +262,17 @@ function Hero() {
 
         <div className="hero-visual">
           <figure className="hero-figure">
-            {HERO_PHOTO_SRC ? (
+            {HERO_IMAGE_SRC ? (
               <img
                 className="hero-photo"
-                src={HERO_PHOTO_SRC}
-                alt="Commercial office building in daylight"
+                src={HERO_IMAGE_SRC}
+                alt="Daytime commercial office building"
               />
             ) : (
               <HeroBuilding className="hero-scene" />
             )}
             <span className="hero-figure-overlay" aria-hidden="true" />
+            <span className="hero-figure-grid" aria-hidden="true" />
           </figure>
           <aside className="hero-panel" aria-label="Service coordination overview">
             <div className="panel-head">
@@ -381,7 +409,7 @@ function IdealClient() {
           <h2>Built for teams that need one accountable partner.</h2>
           <p className="muted ideal-body">
             Reliant is built for property teams that need reliable service coordination across
-            multiple trades — without chasing separate vendors for every request.
+            multiple trades — without chasing separate service providers for every request.
           </p>
           <a href="#contact" className="btn btn-gold">
             Request a Quote
@@ -434,8 +462,8 @@ function WhyReliant() {
           </span>
           <h2>One Partner. Multiple Trades.</h2>
           <p className="muted why-body">
-            Property teams should not have to chase multiple vendors for every service need.
-            Reliant brings coordination, service partner review, communication, and
+            Property teams should not have to chase separate service providers for every service
+            need. Reliant brings coordination, service partner review, communication, and
             documentation into one managed process.
           </p>
           <a href="#contact" className="btn btn-gold">
@@ -488,7 +516,7 @@ function ContactForm() {
   }
 
   return (
-    <section className="section section-light" id="contact">
+    <section className="section section-deep contact-section" id="contact">
       <div className="container">
         <SectionHead
           eyebrow="Get In Touch"
@@ -570,9 +598,9 @@ function Footer() {
       ],
     },
     {
-      head: 'Partners',
+      head: 'Service Partners',
       links: [
-        { label: 'Service Partners', href: '#partners' },
+        { label: 'Join the Network', href: '#partners' },
         { label: 'Privacy Policy', href: '#' },
         { label: 'Terms of Service', href: '#' },
       ],
@@ -583,7 +611,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <Logo />
+          <Logo variant="footer" />
           <address className="footer-address">
             Reliant Operations Group, LLC
             <br />
