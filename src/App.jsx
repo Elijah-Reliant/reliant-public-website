@@ -91,21 +91,15 @@ const SERVE_ROLES = [
 
 const PROPERTY_TYPES = [
   { icon: 'commercial', label: 'Office Parks' },
-  { icon: 'commercial', label: 'Professional Office Buildings' },
-  { icon: 'commercial', label: 'Medical Office Buildings' },
+  { icon: 'commercial', label: 'Professional / Medical Offices' },
   { icon: 'store', label: 'Retail Centers' },
-  { icon: 'store', label: 'Strip Malls / Neighborhood Retail' },
-  { icon: 'store', label: 'Shopping Centers' },
-  { icon: 'warehouse', label: 'Industrial Facilities' },
-  { icon: 'warehouse', label: 'Warehouses' },
-  { icon: 'warehouse', label: 'Flex Space' },
-  { icon: 'home', label: 'Apartment Communities' },
-  { icon: 'home', label: 'Condo / HOA Communities' },
-  { icon: 'landmark', label: 'Municipal / Public Facilities' },
-  { icon: 'landmark', label: 'Schools / Churches / Institutional Properties' },
-  { icon: 'store', label: 'Restaurants / Multi-Tenant Commercial Sites' },
-  { icon: 'wrench', label: 'Automotive / Service Businesses' },
+  { icon: 'store', label: 'Strip Malls / Shopping Centers' },
+  { icon: 'warehouse', label: 'Industrial Facilities / Warehouses' },
+  { icon: 'home', label: 'Apartment Communities / HOA' },
+  { icon: 'landmark', label: 'Municipal / Institutional' },
+  { icon: 'store', label: 'Restaurants / Multi-Tenant Sites' },
   { icon: 'landmark', label: 'Banks / Credit Unions' },
+  { icon: 'wrench', label: 'Automotive / Service Businesses' },
 ]
 
 const IDEAL_CLIENTS = [
@@ -133,15 +127,6 @@ const WHY_BULLETS = [
   'Veteran-owned leadership',
 ]
 
-const HERO_PANEL = [
-  { label: 'Service Coordination', status: 'Active' },
-  { label: 'Partner Review', status: 'In Review' },
-  { label: 'Proof of Work', status: 'Documented' },
-  { label: 'Closeout Tracking', status: 'On Track' },
-  { label: 'Partner Status', status: 'Confirmed' },
-  { label: 'Property Request', status: 'Received' },
-]
-
 function Logo({ variant }) {
   // Footer can use a full wordmark image if provided
   if (variant === 'footer' && WORDMARK_SRC) {
@@ -161,6 +146,7 @@ function Logo({ variant }) {
           <span className="brand-mark-letter">R</span>
         )}
       </span>
+      <span className="brand-divider" aria-hidden="true" />
       <span className="brand-text">
         <strong>RELIANT</strong>
         <span>Operations Group</span>
@@ -273,24 +259,11 @@ function Hero() {
             )}
             <span className="hero-figure-overlay" aria-hidden="true" />
             <span className="hero-figure-grid" aria-hidden="true" />
+            <figcaption className="hero-figure-caption">
+              <span className="hero-cap-dot" aria-hidden="true" />
+              West Michigan · Commercial Property Operations
+            </figcaption>
           </figure>
-          <aside className="hero-panel" aria-label="Service coordination overview">
-            <div className="panel-head">
-              <span className="panel-title">Coordination Overview</span>
-              <span className="panel-dot" aria-hidden="true" />
-            </div>
-            <ul className="panel-list">
-              {HERO_PANEL.map((item) => (
-                <li key={item.label}>
-                  <span className="panel-label">{item.label}</span>
-                  <span className="panel-status">{item.status}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="panel-foot">
-              <span>Request → Scope → Execute → Closeout</span>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -580,6 +553,10 @@ function ContactForm() {
               )}
             </span>
           </div>
+
+          <p className="contact-legal">
+            Reliant Operations Group, LLC · Grand Rapids, Michigan
+          </p>
         </form>
       </div>
     </section>

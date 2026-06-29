@@ -153,12 +153,14 @@
   border: 1px solid rgba(201, 162, 77, 0.25);
 }
 
-/* real emblem image framed as a premium badge (src/assets/reliant-emblem.png) */
+/* real emblem image framed as a premium header badge (src/assets/reliant-emblem.png) */
 .brand-mark.has-emblem {
-  width: 46px;
-  height: 46px;
-  background: radial-gradient(circle at 50% 32%, #14161d, #050608);
-  border: 1px solid rgba(201, 162, 77, 0.45);
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: radial-gradient(circle at 50% 30%, #161922, #050608);
+  border: 1px solid rgba(201, 162, 77, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
 
@@ -170,7 +172,15 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 2px;
+  padding: 3px;
+}
+
+/* gold hairline separating the emblem from the wordmark */
+.brand-divider {
+  width: 1px;
+  height: 34px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, transparent, rgba(201, 162, 77, 0.6), transparent);
 }
 
 .brand-wordmark {
@@ -201,17 +211,19 @@
 
 .brand-text strong {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.34rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.19em;
+  color: #f5f7fa;
 }
 
 .brand-text span {
   font-size: 0.62rem;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--muted-2);
-  margin-top: 3px;
+  color: var(--gold);
+  opacity: 0.92;
+  margin-top: 5px;
 }
 
 /* ===== Header ===== */
@@ -390,7 +402,9 @@
   opacity: 0.7;
 }
 
-/* Hero visual: treated commercial-property image behind the coordination card */
+/* Hero visual: building image + coordination card composed as one system.
+   .hero-visual is the positioning context; the card is anchored to its
+   lower-right and overlaps the building figure in a controlled way. */
 .hero-visual {
   position: relative;
 }
@@ -413,7 +427,7 @@
 .hero-photo {
   display: block;
   width: 100%;
-  height: 360px;
+  height: 480px;
   object-fit: cover;
 }
 
@@ -443,82 +457,36 @@
   pointer-events: none;
 }
 
-.hero-panel {
-  position: relative;
+/* elegant caption anchored inside the building visual
+   (replaces the former Coordination Overview card) */
+.hero-figure-caption {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
   z-index: 2;
-  margin: -150px 18px 0 auto;
-  max-width: 380px;
-  background: linear-gradient(180deg, rgba(20, 28, 42, 0.96), rgba(11, 17, 27, 0.98));
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-}
-
-.panel-head {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding-bottom: 16px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--border);
-}
-
-.panel-title {
+  gap: 10px;
+  margin: 0;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgba(7, 10, 16, 0.52);
+  border: 1px solid rgba(201, 162, 77, 0.28);
+  border-radius: 999px;
+  padding: 9px 16px 9px 13px;
+  backdrop-filter: blur(8px);
 }
 
-.panel-dot {
-  width: 10px;
-  height: 10px;
+.hero-cap-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 0 4px var(--gold-soft);
-}
-
-.panel-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.panel-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.panel-list li:last-child {
-  border-bottom: none;
-}
-
-.panel-label {
-  font-size: 0.94rem;
-}
-
-.panel-status {
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--gold);
-  background: var(--gold-soft);
-  border: 1px solid rgba(201, 162, 77, 0.3);
-  padding: 4px 11px;
-  border-radius: 999px;
-}
-
-.panel-foot {
-  margin-top: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--muted-2);
-  text-align: center;
+  flex-shrink: 0;
 }
 
 /* ===== Value bar ===== */
@@ -1016,6 +984,13 @@
   color: var(--muted);
 }
 
+.contact-legal {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-2);
+}
+
 /* ===== Footer ===== */
 .site-footer {
   background: #05070b;
@@ -1086,17 +1061,28 @@
 
 /* ===== Responsive ===== */
 @media (max-width: 980px) {
+  /* swap to the mobile menu before the desktop nav would wrap */
+  .nav-desktop,
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
   .hero {
-    padding: 90px 0 120px;
+    padding: 90px 0 110px;
   }
 
-  .hero-panel {
-    margin: -120px auto 0;
+  .hero-scene,
+  .hero-photo {
+    height: 380px;
   }
 
   .why-grid {
@@ -1174,8 +1160,11 @@
     height: 240px;
   }
 
-  .hero-panel {
-    margin: -110px auto 0;
+  .hero-figure-caption {
+    left: 14px;
+    bottom: 14px;
+    font-size: 0.66rem;
+    padding: 7px 13px 7px 11px;
   }
 
   .valuebar {
