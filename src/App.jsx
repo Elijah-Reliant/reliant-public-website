@@ -516,7 +516,7 @@ function ContactForm() {
   }
 
   return (
-    <section className="section section-deep contact-section" id="contact">
+    <section className="section contact-section" id="contact">
       <div className="container">
         <SectionHead
           eyebrow="Get In Touch"

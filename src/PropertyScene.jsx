@@ -132,12 +132,28 @@ export function HeroBuilding({ className = '' }) {
           y={by + f * fh + 1.5}
           width={cw - 3}
           height={fh - 3}
-          fill={isLit ? '#c9a24d' : `url(#glass-${(c + f) % 3})`}
-          opacity={isLit ? 0.72 : 1}
+          fill={isLit ? '#e8c878' : `url(#glass-${(c + f) % 3})`}
+          opacity={isLit ? 0.82 : 1}
         />,
       )
     }
   }
+
+  // warm bloom behind the lit windows (adds depth / realism)
+  const glow = [...lit].map((key) => {
+    const [f, c] = key.split('-').map(Number)
+    return (
+      <rect
+        key={`g-${key}`}
+        x={bx + c * cw - 3}
+        y={by + f * fh - 3}
+        width={cw + 6}
+        height={fh + 6}
+        fill="#f0d28a"
+        opacity="0.5"
+      />
+    )
+  })
 
   return (
     <svg
@@ -178,6 +194,13 @@ export function HeroBuilding({ className = '' }) {
           <stop offset="0" stopColor="#586574" />
           <stop offset="1" stopColor="#2c3744" />
         </linearGradient>
+        <linearGradient id="hero-haze" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#c9d6e2" stopOpacity="0" />
+          <stop offset="1" stopColor="#c9d6e2" stopOpacity="0.32" />
+        </linearGradient>
+        <filter id="hero-bloom" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
       </defs>
 
       {/* sky */}
@@ -200,6 +223,8 @@ export function HeroBuilding({ className = '' }) {
       <polygon points={`${bx + bw},${by} ${bx + bw + 34},${by + 22} ${bx + bw + 34},382 ${bx + bw},382`} fill="url(#hero-side)" />
       {/* main tower front face */}
       <rect x={bx} y={by} width={bw} height={bh} fill="#3a536b" />
+      {/* warm window bloom (blurred, behind the crisp panels) */}
+      <g filter="url(#hero-bloom)">{glow}</g>
       {panels}
       {/* mullions */}
       {Array.from({ length: cols + 1 }).map((_, c) => (
@@ -212,7 +237,10 @@ export function HeroBuilding({ className = '' }) {
       <rect x={bx + 30} y={by - 22} width={bw - 60} height="22" fill="#2c4055" />
       <rect x={bx + bw / 2 - 2} y={by - 44} width="4" height="22" fill="#243646" />
       {/* specular reflection sweep */}
-      <polygon points={`${bx + 30},${by} ${bx + 96},${by} ${bx + 54},${by + bh} ${bx},${by + bh} ${bx},${by + bh - 60}`} fill="#ffffff" opacity="0.06" />
+      <polygon points={`${bx + 30},${by} ${bx + 96},${by} ${bx + 54},${by + bh} ${bx},${by + bh} ${bx},${by + bh - 60}`} fill="#ffffff" opacity="0.08" />
+
+      {/* atmospheric haze near the base for depth */}
+      <rect x="0" y="300" width="560" height="100" fill="url(#hero-haze)" />
 
       {/* foreground plaza / parking */}
       <rect x="0" y="382" width="560" height="48" fill="url(#hero-ground)" />

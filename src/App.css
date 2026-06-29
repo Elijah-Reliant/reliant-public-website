@@ -153,11 +153,13 @@
   border: 1px solid rgba(201, 162, 77, 0.25);
 }
 
-/* real emblem image (when provided in src/assets) */
+/* real emblem image framed as a premium badge (src/assets/reliant-emblem.png) */
 .brand-mark.has-emblem {
-  background: none;
-  border: none;
-  box-shadow: none;
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(circle at 50% 32%, #14161d, #050608);
+  border: 1px solid rgba(201, 162, 77, 0.45);
+  overflow: hidden;
 }
 
 .brand-mark.has-emblem::after {
@@ -165,13 +167,18 @@
 }
 
 .brand-emblem {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  padding: 2px;
+}
+
+.brand-wordmark {
+  gap: 0;
 }
 
 .brand-wordmark img {
-  height: 46px;
+  height: 52px;
   width: auto;
   object-fit: contain;
 }
@@ -415,11 +422,12 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 10, 16, 0.2) 0%, rgba(7, 10, 16, 0.55) 100%),
-    linear-gradient(105deg, rgba(7, 10, 16, 0.6) 0%, rgba(7, 10, 16, 0) 55%),
-    radial-gradient(420px 200px at 78% 8%, rgba(201, 162, 77, 0.18), transparent 70%);
-  box-shadow: inset 0 0 0 1px rgba(201, 162, 77, 0.12),
-    inset 0 -60px 90px rgba(7, 10, 16, 0.6);
+    linear-gradient(180deg, rgba(7, 10, 16, 0.18) 0%, rgba(7, 10, 16, 0.62) 100%),
+    linear-gradient(105deg, rgba(7, 10, 16, 0.62) 0%, rgba(7, 10, 16, 0) 55%),
+    radial-gradient(460px 220px at 80% 6%, rgba(201, 162, 77, 0.22), transparent 70%),
+    radial-gradient(130% 130% at 50% 38%, transparent 52%, rgba(5, 7, 11, 0.6) 100%);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 77, 0.14),
+    inset 0 -70px 100px rgba(7, 10, 16, 0.7);
 }
 
 /* gold grid accent over the hero image */
