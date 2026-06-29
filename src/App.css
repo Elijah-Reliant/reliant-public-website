@@ -16,6 +16,49 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* ===== Daytime light sections =====
+   Header, hero, partner banner and footer stay dark navy + gold.
+   These working sections brighten the page to a natural-daylight feel.
+   Brand tokens are re-scoped so existing markup adapts automatically. */
+.section-light,
+.section-tint {
+  --text: #141b26;
+  --muted: #545f70;
+  --muted-2: #7b8696;
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --border: rgba(20, 27, 38, 0.1);
+  --border-strong: rgba(20, 27, 38, 0.16);
+  color: var(--text);
+}
+
+.section-light {
+  background: #f6f8fb;
+}
+
+.section-tint {
+  background: #eef2f7;
+}
+
+.section-light .eyebrow,
+.section-tint .eyebrow {
+  color: #8a6e2a;
+}
+
+.section-light .card,
+.section-tint .card,
+.section-light .step,
+.section-tint .step,
+.section-light .why-bullets li,
+.section-tint .why-bullets li {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 26px rgba(16, 24, 40, 0.07);
+}
+
+/* Dark anchor section (partner CTA) sits on the dark page background */
+.section-dark {
+  background: var(--bg);
+}
+
 .muted {
   color: var(--muted);
 }
@@ -255,9 +298,29 @@
   flex-wrap: wrap;
 }
 
+/* Hero visual: daytime property scene with the coordination card over it */
+.hero-visual {
+  position: relative;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+}
+
+.hero-scene {
+  height: 260px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+}
+
 /* Hero panel (dashboard-inspired card) */
 .hero-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  position: relative;
+  z-index: 2;
+  margin: -64px 18px 0;
+  background: linear-gradient(180deg, #131b2a, #0e1420);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 22px;
@@ -382,6 +445,21 @@
 
 .trust-card h3 {
   margin-top: 6px;
+}
+
+/* Property showcase cards */
+.showcase-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.showcase-scene {
+  height: 178px;
+  border-bottom: 1px solid var(--border);
+}
+
+.showcase-body {
+  padding: 22px 24px 26px;
 }
 
 /* Service cards */
@@ -568,6 +646,25 @@
   background: rgba(0, 0, 0, 0.35);
 }
 
+/* Inputs on light (daytime) sections */
+.section-light .form-grid input,
+.section-light .form-grid textarea,
+.section-tint .form-grid input,
+.section-tint .form-grid textarea {
+  background: #ffffff;
+  border-color: rgba(20, 27, 38, 0.16);
+  color: var(--text);
+}
+
+.section-light .form-grid input:focus,
+.section-light .form-grid textarea:focus,
+.section-tint .form-grid input:focus,
+.section-tint .form-grid textarea:focus {
+  background: #ffffff;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
 .form-foot {
   display: flex;
   align-items: center;
@@ -659,6 +756,14 @@
   .why-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .hero-panel {
+    margin: 18px 0 0;
+  }
+
+  .hero-scene {
+    height: 200px;
   }
 
   .grid-4 {

@@ -53,7 +53,16 @@ Service Partner Network CTA · Contact form · Footer.
 
 ## Design notes
 
-- Dark navy/black background (`#070A0F`) with matte gold accents (`#C9A24D`).
+- **Daytime premium feel, not a blackout look.** The header, hero, partner-network
+  banner, and footer stay dark navy (`#070A0F`) with matte gold accents (`#C9A24D`).
+  The working sections (trust cards, property showcase, services, how-it-works,
+  why, contact) use a bright daylight theme (light gray/white backgrounds, dark
+  navy text) so the site reads as active during business hours.
+- **Daytime commercial-property imagery** is rendered as inline SVG scenes
+  (`src/PropertyScene.jsx`): an office park behind the hero card, plus office /
+  retail / industrial scenes in the showcase band — blue sky, sunlight, glass
+  facades, landscaping, and parking lots. Vector and license-free, so they scale
+  crisply and bundle with no external dependencies.
 - Accessible contrast, responsive desktop + mobile layouts, sticky header.
 - The hero "Coordination Overview" panel uses **realistic status labels**, not
   fabricated metrics.
@@ -75,13 +84,16 @@ submit it shows a "form submission coming soon" message and points to
 
 ## Placeholder assets
 
-No external image assets are bundled. Visuals (hero background, panel, accents)
-are built with CSS gradients and brand colors, so the site is fully
-self-contained and has no image licensing concerns.
+No external image files are bundled. All visuals are built in-code — CSS
+gradients/brand colors plus the inline SVG daytime property scenes in
+`src/PropertyScene.jsx`. The site is fully self-contained with no image
+licensing concerns.
 
 ## Still needs polish (future work)
 
-- Real photography of commercial properties / completed work.
+- Swap the SVG property scenes for real daytime photography of commercial
+  properties / completed work when assets are available (drop-in: replace the
+  `<PropertyScene />` usages with `<img>`).
 - Wire the contact form to a backend or form service.
 - Real Privacy Policy and Terms of Service pages (currently `#` placeholders).
 - Final logo/wordmark asset (currently a CSS monogram).

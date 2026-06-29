@@ -1,5 +1,24 @@
 import { useState, useEffect } from 'react'
+import PropertyScene from './PropertyScene.jsx'
 import './App.css'
+
+const PROPERTY_TYPES = [
+  {
+    variant: 'office',
+    title: 'Office Parks',
+    body: 'Multi-tenant offices and professional campuses.',
+  },
+  {
+    variant: 'retail',
+    title: 'Retail Centers',
+    body: 'Strip centers, plazas, and storefront properties.',
+  },
+  {
+    variant: 'industrial',
+    title: 'Industrial & Facilities',
+    body: 'Warehouses, flex space, and facility exteriors.',
+  },
+]
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
@@ -192,23 +211,51 @@ function Hero() {
           </div>
         </div>
 
-        <aside className="hero-panel" aria-label="Service coordination overview">
-          <div className="panel-head">
-            <span className="panel-title">Coordination Overview</span>
-            <span className="panel-dot" aria-hidden="true" />
-          </div>
-          <ul className="panel-list">
-            {HERO_PANEL.map((item) => (
-              <li key={item.label}>
-                <span className="panel-label">{item.label}</span>
-                <span className="panel-status">{item.status}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="panel-foot">
-            <span>Request → Scope → Execute → Closeout</span>
-          </div>
-        </aside>
+        <div className="hero-visual">
+          <PropertyScene variant="office" className="hero-scene" />
+          <aside className="hero-panel" aria-label="Service coordination overview">
+            <div className="panel-head">
+              <span className="panel-title">Coordination Overview</span>
+              <span className="panel-dot" aria-hidden="true" />
+            </div>
+            <ul className="panel-list">
+              {HERO_PANEL.map((item) => (
+                <li key={item.label}>
+                  <span className="panel-label">{item.label}</span>
+                  <span className="panel-status">{item.status}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="panel-foot">
+              <span>Request → Scope → Execute → Closeout</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function PropertyShowcase() {
+  return (
+    <section className="section section-light" id="properties">
+      <div className="container">
+        <SectionHead
+          eyebrow="Commercial Properties"
+          title="Built for the properties that keep West Michigan working"
+          subtitle="From professional offices to retail and industrial facilities, Reliant coordinates the exterior and facility services commercial properties rely on."
+        />
+        <div className="grid-3 showcase-grid">
+          {PROPERTY_TYPES.map((p) => (
+            <article key={p.variant} className="card showcase-card">
+              <PropertyScene variant={p.variant} className="showcase-scene" />
+              <div className="showcase-body">
+                <h3>{p.title}</h3>
+                <p className="muted">{p.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -216,7 +263,7 @@ function Hero() {
 
 function TrustBar() {
   return (
-    <section className="section trust">
+    <section className="section trust section-light">
       <div className="container grid-4">
         {TRUST_CARDS.map((card) => (
           <article key={card.title} className="card trust-card">
@@ -232,7 +279,7 @@ function TrustBar() {
 
 function Services() {
   return (
-    <section className="section" id="services">
+    <section className="section section-tint" id="services">
       <div className="container">
         <SectionHead
           eyebrow="Our Services"
@@ -254,7 +301,7 @@ function Services() {
 
 function HowItWorks() {
   return (
-    <section className="section section-alt" id="how-it-works">
+    <section className="section section-light" id="how-it-works">
       <div className="container">
         <SectionHead
           eyebrow="How It Works"
@@ -276,7 +323,7 @@ function HowItWorks() {
 
 function WhyReliant() {
   return (
-    <section className="section" id="about">
+    <section className="section section-tint" id="about">
       <div className="container why-grid">
         <div className="why-copy">
           <span className="eyebrow">Why Reliant</span>
@@ -304,7 +351,7 @@ function WhyReliant() {
 
 function PartnerCTA() {
   return (
-    <section className="section" id="partners">
+    <section className="section section-dark" id="partners">
       <div className="container">
         <div className="banner">
           <span className="banner-accent" aria-hidden="true" />
@@ -333,7 +380,7 @@ function ContactForm() {
   }
 
   return (
-    <section className="section section-alt" id="contact">
+    <section className="section section-light" id="contact">
       <div className="container">
         <SectionHead
           eyebrow="Get In Touch"
@@ -481,6 +528,7 @@ export default function App() {
       <main>
         <Hero />
         <TrustBar />
+        <PropertyShowcase />
         <Services />
         <HowItWorks />
         <WhyReliant />
