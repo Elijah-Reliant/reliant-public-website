@@ -133,24 +133,13 @@
   gap: 13px;
 }
 
-/* Header horizontal lockup image, presented on a clean plate so the
-   light-background artwork reads cleanly in the dark header. Aspect ratio is
-   preserved (height set, width auto) — never stretched or distorted. */
-.brand-lockup {
-  gap: 0;
-}
-
-.brand-lockup-img {
+/* Transparent shield emblem — sits directly on the dark header with no box,
+   plate, or background. Aspect preserved (height set, width auto). */
+.brand-shield {
   display: block;
-  height: 44px;
+  height: 58px;
   width: auto;
-  max-width: 240px;
   object-fit: contain;
-  background: #ffffff;
-  border: 1px solid rgba(201, 162, 77, 0.4);
-  border-radius: 10px;
-  padding: 6px 12px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .brand-mark {
@@ -1025,8 +1014,24 @@
   padding-bottom: 44px;
 }
 
+.footer-slogan {
+  margin-top: 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  line-height: 1.7;
+}
+
+.footer-slogan span {
+  display: block;
+  color: var(--gold);
+  opacity: 0.85;
+  letter-spacing: 0.24em;
+}
+
 .footer-address {
-  margin-top: 20px;
+  margin-top: 16px;
   font-style: normal;
   color: var(--muted);
   line-height: 1.9;
@@ -1224,10 +1229,8 @@
     padding: 0 18px;
   }
 
-  .brand-lockup-img {
-    height: 38px;
-    max-width: 190px;
-    padding: 5px 10px;
+  .brand-shield {
+    height: 46px;
   }
 
   .footer-cols {

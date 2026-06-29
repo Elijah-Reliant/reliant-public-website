@@ -130,41 +130,30 @@ const WHY_BULLETS = [
   'Veteran-owned leadership',
 ]
 
-function Logo({ variant }) {
-  const [lockupFailed, setLockupFailed] = useState(false)
+function Logo() {
+  const [shieldFailed, setShieldFailed] = useState(false)
+  const useShield = HEADER_LOCKUP_SRC && !shieldFailed
 
-  // Header: dedicated horizontal lockup image, presented on a clean plate.
-  if (variant !== 'footer' && HEADER_LOCKUP_SRC && !lockupFailed) {
-    return (
-      <a href="#top" className="brand brand-lockup" aria-label="Reliant Operations Group home">
-        <img
-          className="brand-lockup-img"
-          src={HEADER_LOCKUP_SRC}
-          alt="Reliant Operations Group"
-          onError={() => setLockupFailed(true)}
-        />
-      </a>
-    )
-  }
-
-  // Footer can use a full wordmark image if provided
-  if (variant === 'footer' && WORDMARK_SRC) {
-    return (
-      <a href="#top" className="brand brand-wordmark" aria-label="Reliant Operations Group home">
-        <img src={WORDMARK_SRC} alt="Reliant Operations Group" />
-      </a>
-    )
-  }
-
+  // Transparent shield emblem (no box) + CSS wordmark: shield on the left,
+  // RELIANT with OPERATIONS GROUP beneath it. Sits directly on the dark header.
   return (
     <a href="#top" className="brand" aria-label="Reliant Operations Group home">
-      <span className={`brand-mark ${EMBLEM_SRC ? 'has-emblem' : ''}`} aria-hidden="true">
-        {EMBLEM_SRC ? (
-          <img className="brand-emblem" src={EMBLEM_SRC} alt="" />
-        ) : (
-          <span className="brand-mark-letter">R</span>
-        )}
-      </span>
+      {useShield ? (
+        <img
+          className="brand-shield"
+          src={HEADER_LOCKUP_SRC}
+          alt=""
+          onError={() => setShieldFailed(true)}
+        />
+      ) : (
+        <span className={`brand-mark ${EMBLEM_SRC ? 'has-emblem' : ''}`} aria-hidden="true">
+          {EMBLEM_SRC ? (
+            <img className="brand-emblem" src={EMBLEM_SRC} alt="" />
+          ) : (
+            <span className="brand-mark-letter">R</span>
+          )}
+        </span>
+      )}
       <span className="brand-divider" aria-hidden="true" />
       <span className="brand-text">
         <strong>RELIANT</strong>
@@ -608,6 +597,10 @@ function Footer() {
       <div className="container footer-inner">
         <div className="footer-brand">
           <Logo variant="footer" />
+          <p className="footer-slogan">
+            Property Operations &amp; Contract Management
+            <span>Veteran-Owned</span>
+          </p>
           <address className="footer-address">
             Reliant Operations Group, LLC
             <br />
