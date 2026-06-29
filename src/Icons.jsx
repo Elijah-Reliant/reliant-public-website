@@ -91,6 +91,68 @@ const PATHS = {
     </>
   ),
   check: <path d="M5 12.5l4 4L19 6.5" />,
+  // Trash / hauling
+  truck: (
+    <>
+      <rect x="2.5" y="6.5" width="11" height="9" rx="1" />
+      <path d="M13.5 9.5h3.6l3.4 3.4v2.6h-7z" />
+      <circle cx="6.5" cy="18" r="1.8" />
+      <circle cx="17" cy="18" r="1.8" />
+    </>
+  ),
+  // Who We Serve
+  people: (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.6 19a5.4 5.4 0 0 1 10.8 0" />
+      <path d="M16 5.6a3 3 0 0 1 0 5.6" />
+      <path d="M16.6 13.8A5.4 5.4 0 0 1 20.4 19" />
+    </>
+  ),
+  key: (
+    <>
+      <circle cx="8" cy="14" r="4" />
+      <path d="M10.8 11.2 20 2" />
+      <path d="M16.5 5.5 19 8" />
+    </>
+  ),
+  grid: (
+    <>
+      <rect x="4" y="4" width="7" height="7" rx="1.2" />
+      <rect x="13" y="4" width="7" height="7" rx="1.2" />
+      <rect x="4" y="13" width="7" height="7" rx="1.2" />
+      <rect x="13" y="13" width="7" height="7" rx="1.2" />
+    </>
+  ),
+  store: (
+    <>
+      <path d="M4 10v10h16V10" />
+      <path d="M3 6h18l-1.4 4H4.4z" />
+      <path d="M9.5 20v-5h5v5" />
+    </>
+  ),
+  warehouse: (
+    <>
+      <path d="M3 20V9l9-5 9 5v11z" />
+      <path d="M7 20v-7h10v7" />
+      <path d="M7 16.5h10" />
+    </>
+  ),
+  home: (
+    <>
+      <path d="M4 11 12 4l8 7" />
+      <path d="M6 9.6V20h12V9.6" />
+      <path d="M10 20v-5h4v5" />
+    </>
+  ),
+  landmark: (
+    <>
+      <path d="M4 9 12 4l8 5" />
+      <path d="M5 9h14" />
+      <path d="M7 9v8M11 9v8M13 9v8M17 9v8" />
+      <path d="M4 20h16" />
+    </>
+  ),
 }
 
 export function Icon({ name, className = '' }) {

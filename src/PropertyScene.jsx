@@ -107,6 +107,126 @@ function Industrial({ id }) {
   )
 }
 
+/* Photo-style daytime glass office building for the hero (semi-realistic,
+   shaded with reflections + depth). Reads as a treated commercial-property
+   photo once the dark hero overlay sits on top. */
+export function HeroBuilding({ className = '' }) {
+  const cols = 7
+  const floors = 13
+  const bx = 196
+  const by = 70
+  const bw = 224
+  const bh = 312
+  const cw = bw / cols
+  const fh = bh / floors
+  const lit = new Set(['2-1', '4-3', '6-0', '8-5', '10-2', '3-6'])
+
+  const panels = []
+  for (let f = 0; f < floors; f++) {
+    for (let c = 0; c < cols; c++) {
+      const isLit = lit.has(`${f}-${c}`)
+      panels.push(
+        <rect
+          key={`${f}-${c}`}
+          x={bx + c * cw + 1.5}
+          y={by + f * fh + 1.5}
+          width={cw - 3}
+          height={fh - 3}
+          fill={isLit ? '#c9a24d' : `url(#glass-${(c + f) % 3})`}
+          opacity={isLit ? 0.72 : 1}
+        />,
+      )
+    }
+  }
+
+  return (
+    <svg
+      className={`scene ${className}`}
+      viewBox="0 0 560 430"
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-label="Daytime commercial office building with glass facade"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5d7c9e" />
+          <stop offset="0.55" stopColor="#8aa6c0" />
+          <stop offset="1" stopColor="#c3cdd6" />
+        </linearGradient>
+        <radialGradient id="hero-sun" cx="0.78" cy="0.12" r="0.6">
+          <stop offset="0" stopColor="#f4e6c4" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#f4e6c4" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="glass-0" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a9c4dc" />
+          <stop offset="1" stopColor="#3f586f" />
+        </linearGradient>
+        <linearGradient id="glass-1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#93b0cb" />
+          <stop offset="1" stopColor="#324a61" />
+        </linearGradient>
+        <linearGradient id="glass-2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#b6cee0" />
+          <stop offset="1" stopColor="#48627a" />
+        </linearGradient>
+        <linearGradient id="hero-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#28394b" />
+          <stop offset="1" stopColor="#1a2735" />
+        </linearGradient>
+        <linearGradient id="hero-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#586574" />
+          <stop offset="1" stopColor="#2c3744" />
+        </linearGradient>
+      </defs>
+
+      {/* sky */}
+      <rect width="560" height="430" fill="url(#hero-sky)" />
+      <rect width="560" height="430" fill="url(#hero-sun)" />
+      <ellipse cx="150" cy="78" rx="80" ry="20" fill="#ffffff" opacity="0.18" />
+      <ellipse cx="250" cy="100" rx="60" ry="15" fill="#ffffff" opacity="0.14" />
+
+      {/* neighbor building (depth, left) */}
+      <rect x="74" y="168" width="116" height="214" fill="#36506a" />
+      <rect x="74" y="168" width="116" height="214" fill="#000" opacity="0.18" />
+      {Array.from({ length: 9 }).map((_, i) => (
+        <line key={i} x1="74" y1={186 + i * 22} x2="190" y2={186 + i * 22} stroke="#22323f" strokeWidth="2" />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <line key={i} x1={104 + i * 30} y1="168" x2={104 + i * 30} y2="382" stroke="#22323f" strokeWidth="1.5" />
+      ))}
+
+      {/* main tower side face (depth) */}
+      <polygon points={`${bx + bw},${by} ${bx + bw + 34},${by + 22} ${bx + bw + 34},382 ${bx + bw},382`} fill="url(#hero-side)" />
+      {/* main tower front face */}
+      <rect x={bx} y={by} width={bw} height={bh} fill="#3a536b" />
+      {panels}
+      {/* mullions */}
+      {Array.from({ length: cols + 1 }).map((_, c) => (
+        <line key={`v${c}`} x1={bx + c * cw} y1={by} x2={bx + c * cw} y2={by + bh} stroke="#1e2c39" strokeWidth="1.4" />
+      ))}
+      {Array.from({ length: floors + 1 }).map((_, f) => (
+        <line key={`h${f}`} x1={bx} y1={by + f * fh} x2={bx + bw} y2={by + f * fh} stroke="#1e2c39" strokeWidth="1.4" />
+      ))}
+      {/* rooftop setback + mast */}
+      <rect x={bx + 30} y={by - 22} width={bw - 60} height="22" fill="#2c4055" />
+      <rect x={bx + bw / 2 - 2} y={by - 44} width="4" height="22" fill="#243646" />
+      {/* specular reflection sweep */}
+      <polygon points={`${bx + 30},${by} ${bx + 96},${by} ${bx + 54},${by + bh} ${bx},${by + bh} ${bx},${by + bh - 60}`} fill="#ffffff" opacity="0.06" />
+
+      {/* foreground plaza / parking */}
+      <rect x="0" y="382" width="560" height="48" fill="url(#hero-ground)" />
+      <rect x="0" y="382" width="560" height="3" fill="#1f2731" />
+      {[60, 160, 260, 360, 460].map((sx, i) => (
+        <rect key={i} x={sx} y="404" width="3" height="22" fill="#7d8a98" opacity="0.5" />
+      ))}
+      {/* landscaping accents */}
+      <circle cx="44" cy="378" r="16" fill="#3f5d3a" />
+      <circle cx="516" cy="380" r="14" fill="#3f5d3a" />
+    </svg>
+  )
+}
+
 export default function PropertyScene({ variant = 'office', className = '' }) {
   const id = variant
   const Scene = variant === 'retail' ? Retail : variant === 'industrial' ? Industrial : Office

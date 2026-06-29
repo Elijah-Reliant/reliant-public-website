@@ -48,8 +48,16 @@ reliant-public-website/
 
 ## Homepage sections
 
-Header · Hero · Value bar · Services · Properties We Serve · How It Works ·
-Why Reliant · Service Partner Network CTA · Contact form · Footer.
+Header · Hero · Value bar · Services (five core lanes) · Who We Serve ·
+Ideal Client Profile · How It Works · Why Reliant · Service Partner Network CTA ·
+Contact form · Footer.
+
+## Hero image
+
+The hero uses a built-in, license-free **photo-style SVG** of a daytime
+commercial office building under a dark premium overlay. To swap in a real
+photo, drop a license-safe image in `public/` and set `HERO_PHOTO_SRC` in
+`src/App.jsx` — see [`public/README-HERO-IMAGE.md`](public/README-HERO-IMAGE.md).
 
 ## Design notes
 
