@@ -133,6 +133,26 @@
   gap: 13px;
 }
 
+/* Header horizontal lockup image, presented on a clean plate so the
+   light-background artwork reads cleanly in the dark header. Aspect ratio is
+   preserved (height set, width auto) — never stretched or distorted. */
+.brand-lockup {
+  gap: 0;
+}
+
+.brand-lockup-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid rgba(201, 162, 77, 0.4);
+  border-radius: 10px;
+  padding: 6px 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
 .brand-mark {
   position: relative;
   width: 44px;
@@ -1202,6 +1222,12 @@
 @media (max-width: 480px) {
   .container {
     padding: 0 18px;
+  }
+
+  .brand-lockup-img {
+    height: 38px;
+    max-width: 190px;
+    padding: 5px 10px;
   }
 
   .footer-cols {

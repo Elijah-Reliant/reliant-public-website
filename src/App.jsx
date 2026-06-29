@@ -20,6 +20,9 @@ function asset(filename) {
 const EMBLEM_SRC = asset('reliant-emblem.png') || asset('reliant-logo.png')
 const WORDMARK_SRC = asset('reliant-wordmark.png')
 const HERO_IMAGE_SRC = asset('hero-commercial-building.jpg')
+// Dedicated horizontal lockup for the top-left header (falls back to the
+// emblem + text lockup below if the file is missing or fails to load).
+const HEADER_LOCKUP_SRC = asset('reliant-header-lockup.png')
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
@@ -128,6 +131,22 @@ const WHY_BULLETS = [
 ]
 
 function Logo({ variant }) {
+  const [lockupFailed, setLockupFailed] = useState(false)
+
+  // Header: dedicated horizontal lockup image, presented on a clean plate.
+  if (variant !== 'footer' && HEADER_LOCKUP_SRC && !lockupFailed) {
+    return (
+      <a href="#top" className="brand brand-lockup" aria-label="Reliant Operations Group home">
+        <img
+          className="brand-lockup-img"
+          src={HEADER_LOCKUP_SRC}
+          alt="Reliant Operations Group"
+          onError={() => setLockupFailed(true)}
+        />
+      </a>
+    )
+  }
+
   // Footer can use a full wordmark image if provided
   if (variant === 'footer' && WORDMARK_SRC) {
     return (
