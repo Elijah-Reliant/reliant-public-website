@@ -1,24 +1,7 @@
 import { useState, useEffect } from 'react'
 import PropertyScene from './PropertyScene.jsx'
+import { Icon } from './Icons.jsx'
 import './App.css'
-
-const PROPERTY_TYPES = [
-  {
-    variant: 'office',
-    title: 'Office Parks',
-    body: 'Multi-tenant offices and professional campuses.',
-  },
-  {
-    variant: 'retail',
-    title: 'Retail Centers',
-    body: 'Strip centers, plazas, and storefront properties.',
-  },
-  {
-    variant: 'industrial',
-    title: 'Industrial & Facilities',
-    body: 'Warehouses, flex space, and facility exteriors.',
-  },
-]
 
 const NAV_LINKS = [
   { label: 'Services', href: '#services' },
@@ -30,18 +13,22 @@ const NAV_LINKS = [
 
 const TRUST_CARDS = [
   {
+    icon: 'vetted',
     title: 'Vetted Service Partners',
-    body: 'Service partners reviewed for commercial capability, insurance documentation, and operational fit.',
+    body: 'Reviewed for commercial capability, insurance documentation, and operational fit.',
   },
   {
+    icon: 'coordination',
     title: 'Centralized Coordination',
     body: 'One point of contact for scheduling, communication, and vendor management.',
   },
   {
+    icon: 'proof',
     title: 'Proof of Work',
     body: 'Photo documentation and closeout details for completed services.',
   },
   {
+    icon: 'commercial',
     title: 'Commercial Focus',
     body: 'Built for property managers, facility teams, and commercial operators.',
   },
@@ -49,48 +36,37 @@ const TRUST_CARDS = [
 
 const SERVICES = [
   {
+    icon: 'leaf',
     title: 'Grounds & Snow',
     body: 'Landscaping, lawn maintenance, seasonal cleanup, snow removal, and ice management.',
   },
   {
+    icon: 'parking',
     title: 'Parking Lot Services',
     body: 'Sweeping, striping, crack sealing, sealcoating coordination, and lot maintenance.',
   },
   {
+    icon: 'droplet',
     title: 'Exterior Cleaning',
     body: 'Pressure washing, building washing, sidewalk cleaning, and surface care.',
   },
   {
+    icon: 'sparkles',
     title: 'Janitorial & Floor Care',
-    body: 'Office cleaning, restroom service, hard floor care, carpet care, and recurring cleaning support.',
+    body: 'Office cleaning, restroom service, hard floor care, carpet care, and recurring support.',
   },
   {
+    icon: 'wrench',
     title: 'General Facility Support',
     body: 'Hauling, minor repairs, vendor coordination, property punch-list support, and specialty requests.',
   },
 ]
 
 const STEPS = [
-  {
-    num: '01',
-    title: 'Request',
-    body: 'Tell us about the property, location, timeline, and service need.',
-  },
-  {
-    num: '02',
-    title: 'Scope',
-    body: 'Reliant reviews the request and coordinates the right service partner path.',
-  },
-  {
-    num: '03',
-    title: 'Execute',
-    body: 'Approved service partners complete the work with communication and oversight.',
-  },
-  {
-    num: '04',
-    title: 'Closeout',
-    body: 'Receive updates, proof-of-work documentation, and service closeout details.',
-  },
+  { icon: 'request', num: '01', title: 'Request', body: 'Tell us about the property, location, timeline, and service need.' },
+  { icon: 'scope', num: '02', title: 'Scope', body: 'Reliant reviews the request and coordinates the right service partner path.' },
+  { icon: 'execute', num: '03', title: 'Execute', body: 'Approved service partners complete the work with communication and oversight.' },
+  { icon: 'closeout', num: '04', title: 'Closeout', body: 'Receive updates, proof-of-work documentation, and service closeout details.' },
 ]
 
 const WHY_BULLETS = [
@@ -100,6 +76,12 @@ const WHY_BULLETS = [
   'Proof-of-work documentation',
   'Clear communication from request to closeout',
   'Veteran-owned leadership',
+]
+
+const PROPERTY_TYPES = [
+  { variant: 'office', title: 'Office Parks', body: 'Multi-tenant offices and professional campuses.' },
+  { variant: 'retail', title: 'Retail Centers', body: 'Strip centers, plazas, and storefront properties.' },
+  { variant: 'industrial', title: 'Industrial & Facilities', body: 'Warehouses, flex space, and facility exteriors.' },
 ]
 
 const HERO_PANEL = [
@@ -118,7 +100,7 @@ function Logo() {
         R
       </span>
       <span className="brand-text">
-        <strong>Reliant</strong>
+        <strong>RELIANT</strong>
         <span>Operations Group</span>
       </span>
     </a>
@@ -172,11 +154,7 @@ function Header() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="btn btn-gold"
-            onClick={() => setMenuOpen(false)}
-          >
+          <a href="#contact" className="btn btn-gold" onClick={() => setMenuOpen(false)}>
             Request a Quote
           </a>
         </nav>
@@ -189,17 +167,19 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-bg" aria-hidden="true" />
+      <div className="hero-grid" aria-hidden="true" />
       <div className="container hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">Commercial Property Services</span>
+          <span className="eyebrow">
+            <span className="eyebrow-line" /> Commercial Property Services
+          </span>
           <h1>
             Commercial Property Services, Managed From{' '}
             <span className="gold">Start to Finish.</span>
           </h1>
           <p className="lede">
-            Reliant coordinates vetted service partners for commercial properties
-            across West Michigan. One accountable partner. Consistent results.
-            Clear documentation.
+            Reliant coordinates vetted service partners for commercial properties across
+            West Michigan. One accountable partner. Consistent results. Clear documentation.
           </p>
           <div className="hero-actions">
             <a href="#contact" className="btn btn-gold">
@@ -236,16 +216,63 @@ function Hero() {
   )
 }
 
-function PropertyShowcase() {
+function ValueBar() {
   return (
-    <section className="section section-light" id="properties">
+    <section className="valuebar">
+      <div className="container">
+        <div className="valuebar-grid">
+          {TRUST_CARDS.map((card) => (
+            <article key={card.title} className="valuebar-item">
+              <span className="vb-icon">
+                <Icon name={card.icon} />
+              </span>
+              <div>
+                <h3>{card.title}</h3>
+                <p className="muted">{card.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section className="section" id="services">
+      <div className="container">
+        <SectionHead
+          eyebrow="Our Services"
+          title="Comprehensive Property Service Support"
+          subtitle="Reliant coordinates the service lanes commercial properties need most."
+        />
+        <div className="services-grid">
+          {SERVICES.map((s) => (
+            <article key={s.title} className="card service-card">
+              <span className="icon-chip">
+                <Icon name={s.icon} />
+              </span>
+              <h3>{s.title}</h3>
+              <p className="muted">{s.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Properties() {
+  return (
+    <section className="section section-deep" id="properties">
       <div className="container">
         <SectionHead
           eyebrow="Commercial Properties"
           title="Built for the properties that keep West Michigan working"
           subtitle="From professional offices to retail and industrial facilities, Reliant coordinates the exterior and facility services commercial properties rely on."
         />
-        <div className="grid-3 showcase-grid">
+        <div className="showcase-grid">
           {PROPERTY_TYPES.map((p) => (
             <article key={p.variant} className="card showcase-card">
               <PropertyScene variant={p.variant} className="showcase-scene" />
@@ -261,55 +288,17 @@ function PropertyShowcase() {
   )
 }
 
-function TrustBar() {
-  return (
-    <section className="section trust section-light">
-      <div className="container grid-4">
-        {TRUST_CARDS.map((card) => (
-          <article key={card.title} className="card trust-card">
-            <span className="card-accent" aria-hidden="true" />
-            <h3>{card.title}</h3>
-            <p className="muted">{card.body}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function Services() {
-  return (
-    <section className="section section-tint" id="services">
-      <div className="container">
-        <SectionHead
-          eyebrow="Our Services"
-          title="Comprehensive Property Service Support"
-          subtitle="Reliant coordinates the service lanes commercial properties need most."
-        />
-        <div className="grid-3 services-grid">
-          {SERVICES.map((s) => (
-            <article key={s.title} className="card service-card">
-              <h3>{s.title}</h3>
-              <p className="muted">{s.body}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function HowItWorks() {
   return (
-    <section className="section section-light" id="how-it-works">
+    <section className="section" id="how-it-works">
       <div className="container">
-        <SectionHead
-          eyebrow="How It Works"
-          title="Simple. Coordinated. Accountable."
-        />
-        <div className="grid-4 steps-grid">
+        <SectionHead eyebrow="How It Works" title="Simple. Coordinated. Accountable." />
+        <div className="steps-line">
           {STEPS.map((step) => (
             <article key={step.num} className="step">
+              <span className="step-icon">
+                <Icon name={step.icon} />
+              </span>
               <span className="step-num">{step.num}</span>
               <h3>{step.title}</h3>
               <p className="muted">{step.body}</p>
@@ -323,22 +312,27 @@ function HowItWorks() {
 
 function WhyReliant() {
   return (
-    <section className="section section-tint" id="about">
+    <section className="section section-deep" id="about">
       <div className="container why-grid">
         <div className="why-copy">
-          <span className="eyebrow">Why Reliant</span>
+          <span className="eyebrow">
+            <span className="eyebrow-line" /> Why Reliant
+          </span>
           <h2>One Partner. Multiple Trades.</h2>
           <p className="muted why-body">
-            Property teams should not have to chase multiple vendors for every
-            service need. Reliant brings coordination, service partner review,
-            communication, and documentation into one managed process.
+            Property teams should not have to chase multiple vendors for every service need.
+            Reliant brings coordination, service partner review, communication, and
+            documentation into one managed process.
           </p>
+          <a href="#contact" className="btn btn-gold">
+            Request a Quote
+          </a>
         </div>
         <ul className="why-bullets">
           {WHY_BULLETS.map((b) => (
             <li key={b}>
               <span className="check" aria-hidden="true">
-                ✓
+                <Icon name="check" />
               </span>
               {b}
             </li>
@@ -351,16 +345,16 @@ function WhyReliant() {
 
 function PartnerCTA() {
   return (
-    <section className="section section-dark" id="partners">
+    <section className="section" id="partners">
       <div className="container">
         <div className="banner">
           <span className="banner-accent" aria-hidden="true" />
+          <span className="eyebrow">Service Partner Network</span>
           <h2>Join the Reliant Service Partner Network</h2>
           <p className="muted banner-body">
-            Reliant is building a trusted network of qualified commercial service
-            partners across West Michigan. If your company serves commercial
-            properties and can meet documentation, communication, and quality
-            expectations, we want to hear from you.
+            Reliant is building a trusted network of qualified commercial service partners across
+            West Michigan. If your company serves commercial properties and can meet
+            documentation, communication, and quality expectations, we want to hear from you.
           </p>
           <a href="#contact" className="btn btn-gold">
             Become a Service Partner
@@ -501,10 +495,7 @@ function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <span>
-          © {new Date().getFullYear()} Reliant Operations Group, LLC. All rights
-          reserved.
-        </span>
+        <span>© {new Date().getFullYear()} Reliant Operations Group, LLC. All rights reserved.</span>
         <span className="footer-tag">Veteran-owned leadership · West Michigan</span>
       </div>
     </footer>
@@ -527,9 +518,9 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <TrustBar />
-        <PropertyShowcase />
+        <ValueBar />
         <Services />
+        <Properties />
         <HowItWorks />
         <WhyReliant />
         <PartnerCTA />

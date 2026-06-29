@@ -48,21 +48,26 @@ reliant-public-website/
 
 ## Homepage sections
 
-Header · Hero · Trust cards · Services · How It Works · Why Reliant ·
-Service Partner Network CTA · Contact form · Footer.
+Header · Hero · Value bar · Services · Properties We Serve · How It Works ·
+Why Reliant · Service Partner Network CTA · Contact form · Footer.
 
 ## Design notes
 
-- **Daytime premium feel, not a blackout look.** The header, hero, partner-network
-  banner, and footer stay dark navy (`#070A0F`) with matte gold accents (`#C9A24D`).
-  The working sections (trust cards, property showcase, services, how-it-works,
-  why, contact) use a bright daylight theme (light gray/white backgrounds, dark
-  navy text) so the site reads as active during business hours.
-- **Daytime commercial-property imagery** is rendered as inline SVG scenes
-  (`src/PropertyScene.jsx`): an office park behind the hero card, plus office /
-  retail / industrial scenes in the showcase band — blue sky, sunlight, glass
-  facades, landscaping, and parking lots. Vector and license-free, so they scale
-  crisply and bundle with no external dependencies.
+- **Dark premium, mockup-driven.** The site is dark navy / black (`#070A0F`)
+  end-to-end with matte gold accents (`#C9A24D`) — header, hero, value bar,
+  services, properties, process line, why, partner CTA, and footer are all dark.
+  A single light section (Contact) is used as an intentional contrast break.
+- **Gold line-icons** (`src/Icons.jsx`) carry the value bar, service cards,
+  and the How It Works process line (circular gold step icons connected by a
+  gold line).
+- **Property visuals** are elegant dark line-art (`src/PropertyScene.jsx`):
+  steel-blue architectural outlines on a dark navy gradient with matte-gold
+  accents and a few lit gold windows — office / retail / industrial. Used behind
+  the hero coordination card and in the Properties showcase. Vector +
+  license-free, no external assets.
+- Hero uses a large bold headline with gold emphasis on "Start to Finish", a
+  subtle gold radial glow + faint grid, and a right-side operations card.
+- Strong `RELIANT` wordmark with `OPERATIONS GROUP` beneath a gold monogram mark.
 - Accessible contrast, responsive desktop + mobile layouts, sticky header.
 - The hero "Coordination Overview" panel uses **realistic status labels**, not
   fabricated metrics.
@@ -85,15 +90,15 @@ submit it shows a "form submission coming soon" message and points to
 ## Placeholder assets
 
 No external image files are bundled. All visuals are built in-code — CSS
-gradients/brand colors plus the inline SVG daytime property scenes in
-`src/PropertyScene.jsx`. The site is fully self-contained with no image
-licensing concerns.
+gradients/brand colors, the gold line-icons in `src/Icons.jsx`, and the dark
+line-art property scenes in `src/PropertyScene.jsx`. The site is fully
+self-contained with no image licensing concerns.
 
 ## Still needs polish (future work)
 
-- Swap the SVG property scenes for real daytime photography of commercial
-  properties / completed work when assets are available (drop-in: replace the
-  `<PropertyScene />` usages with `<img>`).
+- Optionally swap the line-art property scenes for real (darkened/treated)
+  photography of commercial properties / completed work when assets are
+  available (drop-in: replace the `<PropertyScene />` usages with `<img>`).
 - Wire the contact form to a backend or form service.
 - Real Privacy Policy and Terms of Service pages (currently `#` placeholders).
 - Final logo/wordmark asset (currently a CSS monogram).
