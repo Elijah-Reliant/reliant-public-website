@@ -71,17 +71,22 @@ const SERVE_VISUALS = [
   {
     variant: 'office',
     title: 'Office & Professional',
-    body: 'Office parks, professional and medical office buildings, banks and credit unions.',
+    body: 'Office parks, professional and medical office buildings, banks, and credit unions.',
   },
   {
     variant: 'retail',
     title: 'Retail & Multi-Tenant',
-    body: 'Retail centers, strip malls, shopping centers, restaurants, and multi-tenant sites.',
+    body: 'Retail centers, strip malls, shopping centers, restaurants, and multi-tenant commercial sites.',
   },
   {
     variant: 'industrial',
     title: 'Industrial & Facilities',
     body: 'Industrial facilities, warehouses, flex space, and institutional properties.',
+  },
+  {
+    variant: 'mixed',
+    title: 'Also Supported',
+    body: 'Apartment communities / HOA, municipal properties, churches, schools, and specialty commercial support needs.',
   },
 ]
 
@@ -92,26 +97,13 @@ const SERVE_ROLES = [
   { icon: 'grid', title: 'Multi-Site Local Operators', body: 'One point of contact across locations.' },
 ]
 
-const PROPERTY_TYPES = [
-  { icon: 'commercial', label: 'Office Parks' },
-  { icon: 'commercial', label: 'Professional / Medical Offices' },
-  { icon: 'store', label: 'Retail Centers' },
-  { icon: 'store', label: 'Strip Malls / Shopping Centers' },
-  { icon: 'warehouse', label: 'Industrial Facilities / Warehouses' },
-  { icon: 'home', label: 'Apartment Communities / HOA' },
-  { icon: 'landmark', label: 'Municipal / Institutional' },
-  { icon: 'store', label: 'Restaurants / Multi-Tenant Sites' },
-  { icon: 'landmark', label: 'Banks / Credit Unions' },
-  { icon: 'wrench', label: 'Automotive / Service Businesses' },
-]
-
 const IDEAL_CLIENTS = [
   'Property managers with multiple sites',
   'Retail centers needing recurring exterior service',
   'Office parks needing grounds, snow, and seasonal support',
   'Industrial properties needing lot, exterior, and facility coordination',
   'Apartment communities needing partner-supported maintenance coordination',
-  'Local operators who need one accountable point of contact',
+  'Local operators consolidating recurring property services under one team',
 ]
 
 const STEPS = [
@@ -134,7 +126,7 @@ function Logo() {
   const [shieldFailed, setShieldFailed] = useState(false)
   const useShield = HEADER_LOCKUP_SRC && !shieldFailed
 
-  // Transparent shield emblem (no box) + CSS wordmark: shield on the left,
+  // Transparent shield emblem (no box) + clean CSS wordmark: shield on the left,
   // RELIANT with OPERATIONS GROUP beneath it. Sits directly on the dark header.
   return (
     <a href="#top" className="brand" aria-label="Reliant Operations Group home">
@@ -157,7 +149,7 @@ function Logo() {
       <span className="brand-divider" aria-hidden="true" />
       <span className="brand-text">
         <strong>RELIANT</strong>
-        <span>Operations Group</span>
+        <span className="brand-sub">Operations Group</span>
       </span>
     </a>
   )
@@ -226,8 +218,9 @@ function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="container hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="eyebrow-line" /> Commercial Property Services
+          <span className="hero-vet">
+            <Icon name="vetted" className="hero-vet-ico" />
+            Veteran-Owned
           </span>
           <h1>
             Commercial Property Services, Managed From{' '}
@@ -241,16 +234,6 @@ function Hero() {
             <a href="#contact" className="btn btn-gold">
               Request a Quote
             </a>
-            <a href="#partners" className="btn btn-ghost">
-              Become a Service Partner
-            </a>
-          </div>
-          <div className="hero-meta">
-            <span>West Michigan focused</span>
-            <span className="dot" aria-hidden="true" />
-            <span>Five core service lanes</span>
-            <span className="dot" aria-hidden="true" />
-            <span>Veteran-owned leadership</span>
           </div>
         </div>
 
@@ -260,17 +243,13 @@ function Hero() {
               <img
                 className="hero-photo"
                 src={HERO_IMAGE_SRC}
-                alt="Daytime commercial office building"
+                alt="Modern commercial office tower at dusk"
               />
             ) : (
               <HeroBuilding className="hero-scene" />
             )}
             <span className="hero-figure-overlay" aria-hidden="true" />
             <span className="hero-figure-grid" aria-hidden="true" />
-            <figcaption className="hero-figure-caption">
-              <span className="hero-cap-dot" aria-hidden="true" />
-              West Michigan · Commercial Property Operations
-            </figcaption>
           </figure>
         </div>
       </div>
@@ -307,7 +286,7 @@ function Services() {
         <SectionHead
           eyebrow="Our Services"
           title="Five Core Service Lanes"
-          subtitle="Reliant coordinates the exterior, cleaning, and facility services commercial properties need most — through one accountable point of contact."
+          subtitle="Reliant coordinates the recurring property services commercial sites need most — through one accountable point of contact."
         />
         <div className="services-grid">
           {SERVICES.map((s) => (
@@ -361,19 +340,6 @@ function WhoWeServe() {
             </article>
           ))}
         </div>
-
-        <h4 className="serve-subhead">Property types we serve</h4>
-        <div className="serve-chips">
-          {PROPERTY_TYPES.map((p) => (
-            <span key={p.label} className="chip">
-              <Icon name={p.icon} className="chip-icon" />
-              {p.label}
-            </span>
-          ))}
-        </div>
-        <p className="serve-note muted">
-          Property types Reliant is built to support — shown to illustrate fit, not as a client list.
-        </p>
       </div>
     </section>
   )
@@ -390,7 +356,7 @@ function IdealClient() {
           <h2>Built for teams that need one accountable partner.</h2>
           <p className="muted ideal-body">
             Reliant is built for property teams that need reliable service coordination across
-            multiple trades — without chasing separate service providers for every request.
+            multiple service lanes — without chasing separate service providers for every request.
           </p>
           <a href="#contact" className="btn btn-gold">
             Request a Quote
@@ -441,7 +407,7 @@ function WhyReliant() {
           <span className="eyebrow">
             <span className="eyebrow-line" /> Why Reliant
           </span>
-          <h2>One Partner. Multiple Trades.</h2>
+          <h2>One Partner. Coordinated Property Support.</h2>
           <p className="muted why-body">
             Property teams should not have to chase separate service providers for every service
             need. Reliant brings coordination, service partner review, communication, and
@@ -508,9 +474,6 @@ function ContactForm() {
         <div className="contact-actions">
           <a href="#contact-form" className="btn btn-gold">
             Request a Quote
-          </a>
-          <a href="#contact-form" className="btn btn-ghost">
-            Become a Service Partner
           </a>
         </div>
 

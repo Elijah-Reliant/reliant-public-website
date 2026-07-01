@@ -7,7 +7,7 @@
 }
 
 .section {
-  padding: 92px 0;
+  padding: 78px 0;
   position: relative;
 }
 
@@ -50,7 +50,7 @@
 
 .section-head {
   max-width: 660px;
-  margin: 0 auto 52px;
+  margin: 0 auto 44px;
   text-align: center;
 }
 
@@ -137,7 +137,7 @@
    plate, or background. Aspect preserved (height set, width auto). */
 .brand-shield {
   display: block;
-  height: 58px;
+  height: 60px;
   width: auto;
   object-fit: contain;
 }
@@ -187,7 +187,7 @@
 /* gold hairline separating the emblem from the wordmark */
 .brand-divider {
   width: 1px;
-  height: 34px;
+  height: 36px;
   flex-shrink: 0;
   background: linear-gradient(180deg, transparent, rgba(201, 162, 77, 0.6), transparent);
 }
@@ -218,21 +218,26 @@
   line-height: 1.05;
 }
 
+/* brand-style serif wordmark — matches the approved lockup, scoped to the
+   company name only (does not change the site/body typography) */
 .brand-text strong {
-  font-family: var(--font-display);
-  font-size: 1.34rem;
-  font-weight: 800;
-  letter-spacing: 0.19em;
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
   color: #f5f7fa;
 }
 
-.brand-text span {
-  font-size: 0.62rem;
-  letter-spacing: 0.32em;
+.brand-sub {
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
-  opacity: 0.92;
-  margin-top: 5px;
+  opacity: 0.95;
+  margin-top: 6px;
+  line-height: 1;
 }
 
 /* ===== Header ===== */
@@ -337,7 +342,7 @@
 /* ===== Hero ===== */
 .hero {
   position: relative;
-  padding: 116px 0 150px;
+  padding: 104px 0 124px;
   overflow: hidden;
 }
 
@@ -391,24 +396,26 @@
   flex-wrap: wrap;
 }
 
-.hero-meta {
-  display: flex;
+/* matte-gold Veteran-Owned trust cue leading the hero (replaces the eyebrow) */
+.hero-vet {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 32px;
-  flex-wrap: wrap;
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  color: var(--muted-2);
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 7px 15px 7px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(201, 162, 77, 0.45);
+  border-radius: 999px;
 }
 
-.hero-meta .dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold);
-  opacity: 0.7;
+.hero-vet-ico {
+  width: 15px;
+  height: 15px;
 }
 
 /* Hero visual: building image + coordination card composed as one system.
@@ -440,17 +447,18 @@
   object-fit: cover;
 }
 
-/* dark premium treatment over the building image */
+/* dark premium treatment over the building image — kept light enough that the
+   dusk tower + lit windows read through, with a warm gold glow top-right */
 .hero-figure-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 10, 16, 0.18) 0%, rgba(7, 10, 16, 0.62) 100%),
-    linear-gradient(105deg, rgba(7, 10, 16, 0.62) 0%, rgba(7, 10, 16, 0) 55%),
-    radial-gradient(460px 220px at 80% 6%, rgba(201, 162, 77, 0.22), transparent 70%),
-    radial-gradient(130% 130% at 50% 38%, transparent 52%, rgba(5, 7, 11, 0.6) 100%);
+    linear-gradient(180deg, rgba(7, 10, 16, 0.1) 0%, rgba(7, 10, 16, 0.5) 100%),
+    linear-gradient(100deg, rgba(7, 10, 16, 0.55) 0%, rgba(7, 10, 16, 0) 50%),
+    radial-gradient(500px 240px at 78% 4%, rgba(201, 162, 77, 0.2), transparent 70%),
+    radial-gradient(135% 135% at 50% 36%, transparent 56%, rgba(5, 7, 11, 0.55) 100%);
   box-shadow: inset 0 0 0 1px rgba(201, 162, 77, 0.14),
-    inset 0 -70px 100px rgba(7, 10, 16, 0.7);
+    inset 0 -70px 100px rgba(7, 10, 16, 0.6);
 }
 
 /* gold grid accent over the hero image */
@@ -458,44 +466,12 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(201, 162, 77, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 162, 77, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(201, 162, 77, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 77, 0.07) 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: linear-gradient(135deg, #000 0%, transparent 60%);
   -webkit-mask-image: linear-gradient(135deg, #000 0%, transparent 60%);
   pointer-events: none;
-}
-
-/* elegant caption anchored inside the building visual
-   (replaces the former Coordination Overview card) */
-.hero-figure-caption {
-  position: absolute;
-  left: 22px;
-  bottom: 20px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text);
-  background: rgba(7, 10, 16, 0.52);
-  border: 1px solid rgba(201, 162, 77, 0.28);
-  border-radius: 999px;
-  padding: 9px 16px 9px 13px;
-  backdrop-filter: blur(8px);
-}
-
-.hero-cap-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 4px var(--gold-soft);
-  flex-shrink: 0;
 }
 
 /* ===== Value bar ===== */
@@ -613,8 +589,8 @@
 /* ===== Who We Serve ===== */
 .serve-visual-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .serve-visual-card {
@@ -623,7 +599,7 @@
 }
 
 .serve-scene {
-  height: 168px;
+  height: 150px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -637,7 +613,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted-2);
-  margin: 52px 0 20px;
+  margin: 40px 0 20px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -670,44 +646,6 @@
 
 .role-card p {
   font-size: 0.88rem;
-}
-
-.serve-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 16px 11px 13px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text);
-  background: linear-gradient(180deg, #131c29, #0e1622);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
-}
-
-.chip:hover {
-  border-color: rgba(201, 162, 77, 0.5);
-  transform: translateY(-2px);
-}
-
-.chip-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--gold);
-  flex-shrink: 0;
-}
-
-.serve-note {
-  margin-top: 22px;
-  font-size: 0.86rem;
-  font-style: italic;
 }
 
 /* ===== Ideal Client ===== */
@@ -1182,14 +1120,7 @@
 
   .hero-scene,
   .hero-photo {
-    height: 240px;
-  }
-
-  .hero-figure-caption {
-    left: 14px;
-    bottom: 14px;
-    font-size: 0.66rem;
-    padding: 7px 13px 7px 11px;
+    height: 260px;
   }
 
   .valuebar {

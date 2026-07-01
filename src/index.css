@@ -35,8 +35,8 @@
 
 html {
   scroll-behavior: smooth;
-  /* keep anchored headings clear of the sticky header */
-  scroll-padding-top: 120px;
+  /* keep anchored headings fully clear of the sticky header */
+  scroll-padding-top: 128px;
 }
 
 /* Sticky-header offset for in-page anchors */
@@ -49,7 +49,7 @@ section[id],
 #partners,
 #about,
 #contact {
-  scroll-margin-top: 120px;
+  scroll-margin-top: 128px;
 }
 
 body {
