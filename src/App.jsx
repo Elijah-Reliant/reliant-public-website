@@ -555,17 +555,36 @@ function ContactForm() {
     data.append('form_type', 'Contact / Lead Intake')
 
     if (!CONTACT_ENDPOINT) {
+      console.error('[contact] VITE_CONTACT_FORM_ENDPOINT is not set — form is not connected.')
       setStatus('disconnected')
       return
     }
 
     setStatus('submitting')
     try {
-      const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data })
-      if (!res.ok) throw new Error('Request failed')
-      setStatus('success')
-      form.reset()
-    } catch {
+      // FormData sets its own multipart Content-Type — do not set it manually.
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      })
+
+      if (res.ok) {
+        setStatus('success')
+        form.reset()
+      } else {
+        const raw = await res.text().catch(() => '')
+        let detail = raw
+        try {
+          detail = JSON.parse(raw)
+        } catch {
+          /* not JSON — keep raw text */
+        }
+        console.error('[contact] Formspree returned a non-OK response:', res.status, detail)
+        setStatus('error')
+      }
+    } catch (err) {
+      console.error('[contact] Network error submitting the contact form:', err)
       setStatus('error')
     }
   }
@@ -645,7 +664,7 @@ function ContactForm() {
                   <div className="checkbox-grid">
                     {SERVICE_LANE_OPTIONS.map((lane) => (
                       <label key={lane} className="checkbox">
-                        <input type="checkbox" name="service_lanes" value={lane} />
+                        <input type="checkbox" name="service_lanes_offered" value={lane} />
                         <span>{lane}</span>
                       </label>
                     ))}
