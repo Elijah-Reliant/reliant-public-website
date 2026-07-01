@@ -179,7 +179,7 @@ function Header() {
           ))}
         </nav>
 
-        <a href="#contact" className="btn btn-gold header-cta">
+        <a href="#contact" className="btn btn-gold header-cta" onClick={() => requestInquiry('client')}>
           Request a Quote
         </a>
 
@@ -202,7 +202,14 @@ function Header() {
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn-gold" onClick={() => setMenuOpen(false)}>
+          <a
+            href="#contact"
+            className="btn btn-gold"
+            onClick={() => {
+              setMenuOpen(false)
+              requestInquiry('client')
+            }}
+          >
             Request a Quote
           </a>
         </nav>
@@ -231,7 +238,7 @@ function Hero() {
             West Michigan. One accountable partner. Consistent results. Clear documentation.
           </p>
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-gold">
+            <a href="#contact" className="btn btn-gold" onClick={() => requestInquiry('client')}>
               Request a Quote
             </a>
           </div>
@@ -358,7 +365,7 @@ function IdealClient() {
             Reliant is built for property teams that need reliable service coordination across
             multiple service lanes — without chasing separate service providers for every request.
           </p>
-          <a href="#contact" className="btn btn-gold">
+          <a href="#contact" className="btn btn-gold" onClick={() => requestInquiry('client')}>
             Request a Quote
           </a>
         </div>
@@ -413,7 +420,7 @@ function WhyReliant() {
             need. Reliant brings coordination, service partner review, communication, and
             documentation into one managed process.
           </p>
-          <a href="#contact" className="btn btn-gold">
+          <a href="#contact" className="btn btn-gold" onClick={() => requestInquiry('client')}>
             Request a Quote
           </a>
         </div>
@@ -445,7 +452,7 @@ function PartnerCTA() {
             West Michigan. If your company serves commercial properties and can meet
             documentation, communication, and quality expectations, we want to hear from you.
           </p>
-          <a href="#contact" className="btn btn-gold">
+          <a href="#contact" className="btn btn-gold" onClick={() => requestInquiry('partner')}>
             Become a Service Partner
           </a>
         </div>
@@ -454,13 +461,120 @@ function PartnerCTA() {
   )
 }
 
-function ContactForm() {
-  const [submitted, setSubmitted] = useState(false)
+/* Contact / lead intake — client, service partner, and general modes.
+   Submits via VITE_CONTACT_FORM_ENDPOINT if configured; otherwise reports that
+   the form is not connected (never fakes a successful submission). */
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || ''
 
-  const handleSubmit = (e) => {
+const INQUIRY_LABELS = {
+  client: 'Client / Quote Request',
+  partner: 'Service Partner / QSP Interest',
+  general: 'General Question',
+}
+
+const PROPERTY_TYPE_OPTIONS = [
+  'Office / Professional',
+  'Retail / Multi-Tenant',
+  'Industrial / Facility',
+  'Apartment Community / HOA',
+  'Municipal / Institutional',
+  'Other Commercial',
+]
+
+const SERVICE_NEEDED_OPTIONS = [
+  'Grounds & Snow',
+  'Parking Lot & Asphalt',
+  'Exterior Cleaning',
+  'Janitorial & Floor Care',
+  'Trash, Hauling & Facility Support',
+  'Multiple Services',
+  'Other',
+]
+
+const TIMELINE_OPTIONS = ['ASAP', 'This Week', 'This Month', 'Planning Ahead']
+
+const SERVICE_LANE_OPTIONS = [
+  'Grounds & Snow',
+  'Parking Lot & Asphalt',
+  'Exterior Cleaning',
+  'Janitorial & Floor Care',
+  'Trash, Hauling & Facility Support',
+  'Other',
+]
+
+const EXPERIENCE_OPTIONS = [
+  'Commercial-focused',
+  'Mixed commercial and residential',
+  'Mostly residential, expanding into commercial',
+]
+
+const INSURANCE_OPTIONS = ['Insured', 'Can provide COI', 'Need to confirm']
+
+// CTAs across the page ask the contact form to open in a given mode
+function requestInquiry(mode) {
+  window.dispatchEvent(new CustomEvent('reliant:inquiry', { detail: mode }))
+}
+
+function Select({ label, name, options, full }) {
+  return (
+    <label className={full ? 'full' : ''}>
+      {label}
+      <select name={name} defaultValue="">
+        <option value="">Select…</option>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
+function ContactForm() {
+  const [mode, setMode] = useState('client')
+  const [status, setStatus] = useState('idle') // idle | submitting | success | error | disconnected
+
+  useEffect(() => {
+    const handler = (e) => {
+      if (INQUIRY_LABELS[e.detail]) {
+        setMode(e.detail)
+        setStatus('idle')
+      }
+    }
+    window.addEventListener('reliant:inquiry', handler)
+    return () => window.removeEventListener('reliant:inquiry', handler)
+  }, [])
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    const form = e.currentTarget
+    const data = new FormData(form)
+    data.append('inquiry_type', INQUIRY_LABELS[mode])
+    data.append('source', 'Reliant public website')
+    data.append('form_type', 'Contact / Lead Intake')
+
+    if (!CONTACT_ENDPOINT) {
+      setStatus('disconnected')
+      return
+    }
+
+    setStatus('submitting')
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', body: data })
+      if (!res.ok) throw new Error('Request failed')
+      setStatus('success')
+      form.reset()
+    } catch {
+      setStatus('error')
+    }
   }
+
+  const TOGGLE = [
+    ['client', 'Request a Quote'],
+    ['partner', 'Service Partner'],
+    ['general', 'General Question'],
+  ]
 
   return (
     <section className="section contact-section" id="contact">
@@ -468,20 +582,32 @@ function ContactForm() {
         <SectionHead
           eyebrow="Get In Touch"
           title="Ready to simplify commercial property services?"
-          subtitle="Whether you manage one property or a growing portfolio, Reliant helps coordinate the services that keep commercial properties moving."
+          subtitle="Whether you manage one property, run a growing portfolio, or want to join the service partner network — start here."
         />
 
-        <div className="contact-actions">
-          <a href="#contact-form" className="btn btn-gold">
-            Request a Quote
-          </a>
+        <div className="contact-toggle" role="tablist" aria-label="Inquiry type">
+          {TOGGLE.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={mode === key}
+              className={`contact-toggle-btn ${mode === key ? 'is-active' : ''}`}
+              onClick={() => {
+                setMode(key)
+                setStatus('idle')
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <form className="card contact-card" id="contact-form" onSubmit={handleSubmit}>
           <div className="form-grid">
             <label>
               Name
-              <input type="text" name="name" placeholder="Your name" autoComplete="name" />
+              <input type="text" name="name" required placeholder="Your name" autoComplete="name" />
             </label>
             <label>
               Company
@@ -489,45 +615,100 @@ function ContactForm() {
             </label>
             <label>
               Email
-              <input type="email" name="email" placeholder="you@company.com" autoComplete="email" />
+              <input type="email" name="email" required placeholder="you@company.com" autoComplete="email" />
             </label>
             <label>
               Phone
               <input type="tel" name="phone" placeholder="(616) 555-0100" autoComplete="tel" />
             </label>
-            <label>
-              Property City
-              <input type="text" name="city" placeholder="Grand Rapids" />
-            </label>
-            <label>
-              Service Needed
-              <input type="text" name="service" placeholder="e.g. Parking lot maintenance" />
-            </label>
-            <label className="full">
-              Message
-              <textarea name="message" rows="4" placeholder="Tell us about the property and timeline." />
-            </label>
+
+            {mode === 'client' && (
+              <>
+                <label>
+                  Property City
+                  <input type="text" name="property_city" placeholder="Grand Rapids" />
+                </label>
+                <Select label="Property Type" name="property_type" options={PROPERTY_TYPE_OPTIONS} />
+                <Select label="Service Needed" name="service_needed" options={SERVICE_NEEDED_OPTIONS} />
+                <Select label="Timeline" name="timeline" options={TIMELINE_OPTIONS} />
+                <label className="full">
+                  Message / Scope Details
+                  <textarea name="message" rows="4" placeholder="Tell us about the property, scope, and any details." />
+                </label>
+              </>
+            )}
+
+            {mode === 'partner' && (
+              <>
+                <label className="full">
+                  Service Lanes Offered
+                  <div className="checkbox-grid">
+                    {SERVICE_LANE_OPTIONS.map((lane) => (
+                      <label key={lane} className="checkbox">
+                        <input type="checkbox" name="service_lanes" value={lane} />
+                        <span>{lane}</span>
+                      </label>
+                    ))}
+                  </div>
+                </label>
+                <label className="full">
+                  Coverage Area
+                  <input
+                    type="text"
+                    name="coverage_area"
+                    placeholder="Grand Rapids, Kentwood, Wyoming, Holland, Muskegon, etc."
+                  />
+                </label>
+                <Select label="Commercial Experience" name="commercial_experience" options={EXPERIENCE_OPTIONS} />
+                <Select label="Insurance Status" name="insurance_status" options={INSURANCE_OPTIONS} />
+                <label className="full">
+                  Message / Company Details
+                  <textarea
+                    name="message"
+                    rows="4"
+                    placeholder="Tell us about your services, coverage area, commercial experience, and capacity."
+                  />
+                </label>
+              </>
+            )}
+
+            {mode === 'general' && (
+              <label className="full">
+                Message
+                <textarea name="message" rows="4" required placeholder="How can we help?" />
+              </label>
+            )}
           </div>
 
           <div className="form-foot">
-            <button type="submit" className="btn btn-gold">
-              Submit Request
+            <button type="submit" className="btn btn-gold" disabled={status === 'submitting'}>
+              {status === 'submitting' ? 'Sending…' : 'Submit'}
             </button>
             <span className="form-note">
-              {submitted
-                ? 'Thanks — form submission coming soon. In the meantime, email info@reliantoperationsgroup.com.'
-                : 'Or email us directly at '}
-              {!submitted && (
-                <a className="gold" href="mailto:info@reliantoperationsgroup.com">
-                  info@reliantoperationsgroup.com
-                </a>
-              )}
+              Or email us directly at{' '}
+              <a className="gold" href="mailto:info@reliantoperationsgroup.com">
+                info@reliantoperationsgroup.com
+              </a>
             </span>
           </div>
 
-          <p className="contact-legal">
-            Reliant Operations Group, LLC · Grand Rapids, Michigan
-          </p>
+          {status === 'disconnected' && (
+            <p className="form-status" role="alert">
+              Contact form is not connected yet. Please email info@reliantoperationsgroup.com.
+            </p>
+          )}
+          {status === 'success' && (
+            <p className="form-status" role="status">
+              Thanks — your message was sent. We’ll follow up as soon as possible.
+            </p>
+          )}
+          {status === 'error' && (
+            <p className="form-status" role="alert">
+              Something went wrong. Please email info@reliantoperationsgroup.com.
+            </p>
+          )}
+
+          <p className="contact-legal">Reliant Operations Group, LLC · Grand Rapids, Michigan</p>
         </form>
       </div>
     </section>

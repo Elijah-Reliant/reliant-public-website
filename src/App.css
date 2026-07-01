@@ -86,6 +86,12 @@
   transform: translateY(-2px);
 }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
 .btn-gold {
   position: relative;
   background: linear-gradient(180deg, #d8b25e, var(--gold-deep));
@@ -844,12 +850,38 @@
 }
 
 /* ===== Contact (dark premium) ===== */
-.contact-actions {
+/* inquiry-mode toggle above the contact form */
+.contact-toggle {
   display: flex;
   justify-content: center;
-  gap: 14px;
-  margin: -22px 0 40px;
   flex-wrap: wrap;
+  gap: 6px;
+  margin: -18px auto 30px;
+}
+
+.contact-toggle-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.contact-toggle-btn:hover {
+  color: var(--text);
+  border-color: rgba(201, 162, 77, 0.4);
+}
+
+.contact-toggle-btn.is-active {
+  color: #1a1407;
+  background: linear-gradient(180deg, #d8b25e, var(--gold-deep));
+  border-color: transparent;
 }
 
 .contact-card {
@@ -891,7 +923,8 @@
 }
 
 .form-grid input,
-.form-grid textarea {
+.form-grid textarea,
+.form-grid select {
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--text);
@@ -903,17 +936,72 @@
   resize: vertical;
 }
 
+.form-grid select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23c9a24d' stroke-width='1.6' stroke-linecap='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+.form-grid select option {
+  background: #0c121d;
+  color: var(--text);
+}
+
 .form-grid input::placeholder,
 .form-grid textarea::placeholder {
   color: var(--muted-2);
 }
 
 .form-grid input:focus,
-.form-grid textarea:focus {
+.form-grid textarea:focus,
+.form-grid select:focus {
   outline: none;
   border-color: var(--gold);
   background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.18);
+}
+
+/* multi-select service lanes (partner mode) */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 18px;
+  margin-top: 4px;
+}
+
+.form-grid label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.form-grid label.checkbox input {
+  width: auto;
+  padding: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+/* submit status message (on-palette, no fake success styling) */
+.form-status {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--gold-soft);
+  border: 1px solid rgba(201, 162, 77, 0.4);
 }
 
 .form-foot {
